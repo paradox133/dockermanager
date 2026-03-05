@@ -1,0 +1,21 @@
+name: dockermanager
+
+services:
+  backend:
+    build: ./backend
+    container_name: dockermanager-backend
+    ports: ["3086:3086"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3086
+      - TZ=America/New_York
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    container_name: dockermanager-frontend
+    ports: ["8271:80"]
+    depends_on: [backend]
+    restart: unless-stopped
