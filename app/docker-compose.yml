@@ -2,6 +2,7 @@ name: dockermanager
 
 services:
   backend:
+    image: dockermanager-backend
     build: ./backend
     container_name: dockermanager-backend
     ports: ["3086:3086"]
@@ -14,6 +15,7 @@ services:
       - TZ=America/New_York
     restart: unless-stopped
   frontend:
+    image: dockermanager-frontend
     build: ./frontend
     container_name: dockermanager-frontend
     ports: ["8271:80"]
